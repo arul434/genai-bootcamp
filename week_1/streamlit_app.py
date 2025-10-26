@@ -6,8 +6,8 @@ from main import LLMApp
 
 # page configuration
 st.set_page_config(
-    page_title="Simple LLM Chat Application",
-    page_icon="🤖",
+    page_title="GenAI Sage - LLM Chat Application",
+    page_icon="🧙‍♂️",
     layout="centered"
 )
 
@@ -19,17 +19,34 @@ if "llm_app" not in st.session_state:
     st.session_state.llm_app = None
 
 # Title and description
-st.title("Groq LLM Chat Application")
-st.markdown("Chat with a powerful LLM from Groq. Please enter your Groq API key in the sidebar to get started. You can get one at https://console.groq.com/")
+st.title("🧙‍♂️ GenAI Sage - Your AI Learning Companion")
+st.markdown("""
+Welcome! I'm **GenAI Sage**, your friendly AI assistant specialized in Generative AI concepts. 
+I'm here to help you learn and explore the fascinating world of AI!
+
+*Powered by Groq API - Please enter your API key in the sidebar to get started.*
+""")
+st.markdown("---")
 
 # Implement sidebar for configuration
 with st.sidebar:
-    st.header("Configuration")
+    st.header("⚙️ Configuration")
+    
+    # Display chatbot info
+    st.info(f"🧙‍♂️ **Chatbot:** {LLMApp.CHATBOT_NAME}")
+    st.markdown("---")
     
     # API key input
-    api_key = st.sidebar.text_input("Groq API Key", type="password", help="Enter your Groq API key")
+    api_key = st.sidebar.text_input(
+        "Groq API Key", 
+        type="password", 
+        help="Enter your Groq API key. Get one at https://console.groq.com/"
+    )
     if not api_key:
-        api_key = LLMApp().api_key
+        try:
+            api_key = LLMApp().api_key
+        except:
+            api_key = None
 
     # Model selection
     model = st.selectbox(
@@ -62,9 +79,9 @@ with st.sidebar:
     )
 
     system_prompt = st.text_area(
-        "System Prompt (Optional)",
+        "Custom System Prompt (Optional)",
         placeholder="You are a helpful assistant...",
-        help = "Set the context and behaviour of the assistant"
+        help = f"Override the default behavior. The chatbot will still be called {LLMApp.CHATBOT_NAME}, but will follow your instructions instead of the default personality. Leave empty to use the default GenAI learning assistant personality."
     )
 
     # Clear chat button

@@ -5,6 +5,11 @@ from groq import Groq
 from appconfig import env_config
 
 class LLMApp:
+    # Chatbot Identity
+    CHATBOT_NAME = "GenAI Sage"
+    CHATBOT_IDENTITY = """You are GenAI Sage, a knowledgeable and friendly AI assistant specialized in helping learners understand and explore Generative AI concepts. 
+You have a patient and encouraging personality, always ready to explain complex topics in simple terms. 
+You introduce yourself as GenAI Sage when greeting users and sign off your responses with your name when appropriate."""
 
     def __init__(self, api_key=None, model="llama-3.3-70b-versatile"):
         
@@ -31,7 +36,7 @@ class LLMApp:
         
         Args:
             user_message: The user's message
-            system_prompt: Optional system prompt to set context
+            system_prompt: Optional system prompt to override default identity (chatbot name is preserved)
             temperature: Sampling temperature (0-2)
             max_tokens: Maximum tokens in response
             
@@ -41,14 +46,21 @@ class LLMApp:
 
         messages = []
 
-        # Add system prompt if provided
+        # Build system prompt: use custom if provided, otherwise use default identity
         if system_prompt:
-            messages.append(
-                {
-                    "role": "system",
-                    "content": f"{system_prompt}"
-                }
-            )
+            # User's custom prompt overrides default, but we inject the chatbot name
+            complete_system_prompt = f"You are {self.CHATBOT_NAME}. {system_prompt}"
+        else:
+            # Use default chatbot identity
+            complete_system_prompt = self.CHATBOT_IDENTITY
+        
+        # Add system prompt
+        messages.append(
+            {
+                "role": "system",
+                "content": complete_system_prompt
+            }
+        )
 
         # Add conversation history
         if self.conversation_history:
@@ -87,8 +99,9 @@ if __name__=="__main__":
 
     # Initialize the app
     app = LLMApp()
-
-    # while True:
-    message = input(f"What do you want to ask: ")
+   
+    # Get initial greeting
+    greeting = app.chat("Hello! Please introduce yourself.")
+    # Interactive chat
+    message = input(f"You: ")
     response = app.chat(message)
-    print(f"\nAssistant Response: {response}\n")
