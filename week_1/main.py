@@ -179,17 +179,27 @@ You introduce yourself as GenAI Sage when greeting users and sign off your respo
             else:
                 assistant_message = " ERROR: No response generated. Token limit exhausted during reasoning. Please increase max_tokens significantly (try 16000+)."
         
+        # Update conversation history with the exchange
+        self.conversation_history.append({
+            "role": "user",
+            "content": user_message
+        })
+        self.conversation_history.append({
+            "role": "assistant",
+            "content": assistant_message
+        })
+        
         print(f"Assistant message: {assistant_message}")
         print(f"Response: {response}")
         return assistant_message
     
-    # def clear_history(self):
-    #     """Clear the conversation history"""
-    #     self.conversation_history = []
+    def clear_history(self):
+        """Clear the conversation history"""
+        self.conversation_history = []
     
-    # def get_history(self):
-    #     """Get the current conversation history"""
-    #     return self.conversation_history
+    def get_history(self):
+        """Get the current conversation history"""
+        return self.conversation_history
 
 if __name__=="__main__":
 

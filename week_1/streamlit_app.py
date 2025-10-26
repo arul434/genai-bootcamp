@@ -155,16 +155,29 @@ with st.sidebar:
     # Clear chat button
     if st.button("Clear Chat History", use_container_width=True):
         st.session_state.messages = []
+        if st.session_state.llm_app is not None:
+            st.session_state.llm_app.clear_history()
         st.rerun()
 
 # Initialize or reinitialize LLM app if model changed
 if st.session_state.llm_app is None or st.session_state.current_model != model:
     try:
+        # Preserve conversation history when switching models
+        old_history = []
+        if st.session_state.llm_app is not None:
+            old_history = st.session_state.llm_app.get_history()
+        
+        # Create new LLM app instance
         st.session_state.llm_app = LLMApp(
             groq_api_key=groq_api_key, 
             openai_api_key=openai_api_key,
             model=model
         )
+        
+        # Restore conversation history
+        if old_history:
+            st.session_state.llm_app.conversation_history = old_history
+        
         st.session_state.current_model = model
     except Exception as e:
         st.error(f"Error initializing LLM App: {str(e)}")
