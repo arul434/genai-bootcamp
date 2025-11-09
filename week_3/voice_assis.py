@@ -104,7 +104,7 @@ class VoiceGenerator:
     def generate_voice_response(self, text: str, voice_name: Optional[str] = None) -> Optional[str]:
         """Generate voice response"""
         try:
-            selected_voice_id = self.voices.get(voice_name, self.default_voice_id)
+            selected_voice_id =  next((vid for vid, name in self.voices.items() if name == voice_name), self.default_voice_id)
             print(f"Selected voice name: {voice_name} and ID: {selected_voice_id}")
 
             # Generate audio using the client
