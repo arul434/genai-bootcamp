@@ -81,6 +81,9 @@ class NewsArticleSummarizer:
         """
         # Fetch article
         article = self.fetch_article(url)
+        print("--------------------------------")
+        print(article.text)
+        print("--------------------------------")
         if not article:
             return {"error": "Failed to fetch article"}
 
@@ -174,7 +177,7 @@ def main():
         print("\nFirst Document Content:")
         print(summary["summary"]["input_documents"][0].page_content)
 
-        print("\Second Document Content:")
+        print("\nSecond Document Content:")
         print(summary["summary"]["input_documents"][1].page_content)
 
 

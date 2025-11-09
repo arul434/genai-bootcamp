@@ -33,7 +33,7 @@ class EmbeddingModel:
 
             self.embedding_fn = HuggingFaceEmbeddings()
         elif model_type == "nomic":
-            from langchain.embeddings import OllamaEmbeddings
+            from langchain_classic.embeddings import OllamaEmbeddings
 
             self.embedding_fn = OllamaEmbeddings(
                 model="nomic-embed-text", base_url="http://localhost:11434"

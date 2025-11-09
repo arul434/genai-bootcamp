@@ -1,0 +1,15 @@
+streamlit
+langchain-core
+langchain-openai
+langchain-community
+langchain-classic
+openai
+python-dotenv
+newspaper3k
+yt-dlp
+openai-whisper
+sounddevice
+soundfile
+elevenlabs
+chromadb
+

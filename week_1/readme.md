@@ -193,14 +193,15 @@ This application serves as a foundation. Here are some ideas for extending its f
 
 (a) Implement an improved version of the Q&A system with the following additional features:
 
-  * **Chatbot name:** Give the chatbot its own identity.
-  * **System prompt:** Implement a default system prompt in the script (in case the user doesn’t add theirs), and combine this with the chatbot name to give the assistant a unique persona.
-  * **GPT-5 models:** Add OpenAI GPT-5, GPT-5-mini and GPT-5-nano to the model options in the frontend dropdown.
-  * **OpenAI client:** Redesign the `LLMApp` class to include the OpenAI API client and automatically switch. between Groq and OpenAI depending on the selected model.
+  ✅ **Chatbot name:** Give the chatbot its own identity.
+  
+  ✅ **System prompt:** Implement a default system prompt in the script (in case the user doesn't add theirs), and combine this with the chatbot name to give the assistant a unique persona.
+  ✅ **GPT-5 models:** Add OpenAI GPT-5, GPT-5-mini and GPT-5-nano to the model options in the frontend dropdown.
+  ✅ **OpenAI client:** Redesign the `LLMApp` class to include the OpenAI API client and automatically switch. between Groq and OpenAI depending on the selected model.
 
-(b) Record a 1 to 2-minute video demoing your application on Streamlit, and upload the video to any platform of your choice (Google Drive, YouTube Unlisted, etc) to get the video URL.
+✅ (b) Record a 1 to 2-minute video demoing your application on Streamlit, and upload the video to any platform of your choice (Google Drive, YouTube Unlisted, etc) to get the video URL.
 
-(c) Submit the project via this [issue template](https://github.com/Andela-GenAI/genai-bootcamp/issues/new?assignees=&labels=&projects=&template=submission.yml&title=Project%3A+%3Cshort+description%3E)
+✅ (c) Submit the project via this [issue template](https://github.com/Andela-GenAI/genai-bootcamp/issues/new?assignees=&labels=&projects=&template=submission.yml&title=Project%3A+%3Cshort+description%3E)
 
 **Deadline:** Sunday, Oct 26 2025 11:59 PM GMT-12
 

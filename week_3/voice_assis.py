@@ -11,7 +11,7 @@ from langchain_openai import ChatOpenAI
 from langchain_classic.chains import ConversationalRetrievalChain
 from langchain_classic.memory import ConversationBufferMemory
 from langchain_classic.text_splitter import RecursiveCharacterTextSplitter
-from langchain_classic.document_loaders import (
+from langchain_community.document_loaders import (
     PyPDFLoader,
     DirectoryLoader,
     TextLoader,
@@ -21,7 +21,7 @@ from langchain_classic.document_loaders import (
 import tempfile
 from dotenv import load_dotenv
 import os
-from typing import List
+from typing import List, Optional
 from langchain_core.documents import Document
 
 load_dotenv()
@@ -84,30 +84,35 @@ class DocumentProcessor:
         return vector_store
     
 class VoiceGenerator:
-    def __init__(self, api_key):
-        self.client = ElevenLabs(api_key=api_key)
-        # Default available voices
-        self.available_voices = [
-            "Rachel",
-            "Domi",
-            "Bella",
-            "Antoni",
-            "Elli",
-            "Josh",
-            "Arnold",
-            "Adam",
-            "Sam",
-        ]
-        self.default_voice = "Rachel"
+    DEFAULT_VOICE_ID = "2EiwWnXFnvU5JabPnv8n"  # Rachel
+    DEFAULT_VOICE_NAME = "Rachel"
 
-    def generate_voice_response(self, text: str, voice_name: str = None) -> str:
+    def __init__(self, api_key, default_voice_id: Optional[str] = None):
+        self.client = ElevenLabs(api_key=api_key)
+        self.default_voice_id = default_voice_id or self.DEFAULT_VOICE_ID
+
+    def load_voices(self):
+        """Load voices from ElevenLabs"""
+        response = self.client.voices.get_all()
+        self.voices = {voice.voice_id: voice.name for voice in response.voices}
+        default_voice = response.voices[0]
+        self.default_voice_id = default_voice.voice_id
+        self.default_voice_name = default_voice.name
+        # return dictionary of voice_id and name
+        return self.voices
+
+    def generate_voice_response(self, text: str, voice_name: Optional[str] = None) -> Optional[str]:
         """Generate voice response"""
         try:
-            selected_voice = voice_name or self.default_voice
+            selected_voice_id = self.voices.get(voice_name, self.default_voice_id)
+            print(f"Selected voice name: {voice_name} and ID: {selected_voice_id}")
 
             # Generate audio using the client
-            audio_generator = self.client.generate(
-                text=text, voice=selected_voice, model="eleven_multilingual_v2"
+            audio_generator = self.client.text_to_speech.convert(
+                voice_id=selected_voice_id,
+                text=text,
+                model_id="eleven_turbo_v2_5",
+                output_format="mp3_44100_128",
             )
 
             # Convert generator to bytes
@@ -171,9 +176,10 @@ class VoiceAssistantRAG:
         response = self.qa_chain.invoke({"question": query})
         return response["answer"]
 
-    def text_to_speech(self, text: str, voice_name: str = None) -> str:
+    def text_to_speech(self, text: str, voice_id: Optional[str] = None) -> Optional[str]:
         """Convert text to speech"""
-        return self.voice_generator.generate_voice_response(text, voice_name)
+        return self.voice_generator.generate_voice_response(text, voice_id)
+
     
     
 def setup_knowledge_base():
@@ -252,25 +258,8 @@ def main():
         # Initialize the vector store and QA chain
         assistant.setup_vector_store(st.session_state.vector_store)
 
-        # Voice selection
-        try:
-            available_voices = assistant.voice_generator.available_voices
-            if available_voices:
-                selected_voice = st.sidebar.selectbox(
-                    "Select Voice",
-                    available_voices,
-                    index=(
-                        available_voices.index("Rachel")
-                        if "Rachel" in available_voices
-                        else 0
-                    ),
-                )
-            else:
-                st.warning("No voices available. Using default voice.")
-                selected_voice = "Rachel"
-        except Exception as e:
-            st.error(f"Error loading voices: {e}")
-            selected_voice = "Rachel"
+        selected_voice_id = assistant.voice_generator.default_voice_id
+        st.sidebar.info(f"Using ElevenLabs voice ID: {selected_voice_id}")
 
         # Recording duration
         duration = st.sidebar.slider("Recording Duration (seconds)", 1, 10, 5)
@@ -305,8 +294,8 @@ def main():
                         return
 
                 with st.spinner("Converting to speech..."):
-                    audio_file = assistant.voice_generator.generate_voice_response(
-                        response, selected_voice
+                    audio_file = assistant.text_to_speech(
+                        response, selected_voice_id
                     )
                     if audio_file:
                         st.audio(audio_file)
@@ -322,6 +311,6 @@ def main():
                 st.write("A:", a)
                 st.write("---")
 
-
+ 
 if __name__ == "__main__":
     main()
