@@ -24,4 +24,17 @@ dependencies = [
     "torch>=2.9.0",
     "transformers>=4.57.1",
     "yt-dlp>=2025.10.22",
+    "fastapi>=0.121.2",
+    "langchain-core>=1.0.4",
+    "langchain-groq>=1.0.1",
+    "langgraph>=1.0.2",
+    "langgraph-cli[inmem]>=0.4.7",
+    "pydantic>=2.12.4",
+    "uvicorn>=0.38.0",
+    "watchdog>=6.0.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "week_4",
 ]
