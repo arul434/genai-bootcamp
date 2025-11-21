@@ -1,4 +1,4 @@
-# Week 4 - AI Blog Generator
+# Week 4 - AI Blog Generator API
 
 A multi-interface application that generates blog content using LangChain, LangGraph, and Groq LLM. Includes both a FastAPI REST API and an interactive Streamlit web interface with multi-language blog generation support.
 
@@ -30,51 +30,23 @@ A multi-interface application that generates blog content using LangChain, LangG
    pip install -r requirements.txt
    ```
 
-2. **Copy .env.example to `.env` file in the project root and fill the values:**
+2. **Copy .env.example to  `.env` file in the project root:** and fill the values
    ```env
    GROQ_API_KEY=your_groq_api_key_here
    LANGSMITH_API_KEY=your_langsmith_api_key_here
    ```
 
-## Running the Application
+3. **Run the application:**
+   ```bash
+   python app.py
+   ```
 
-You can run the application in two ways:
+   Or with uvicorn:
+   ```bash
+   uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+   ```
 
-### Option 1: Streamlit Web Interface (Recommended)
-
-Run the interactive web UI:
-
-```bash
-streamlit run blog_streamlit_app.py
-```
-
-The app will open in your browser at `http://localhost:8501`
-
-**Features:**
-- Interactive topic input
-- Language selection from 7 supported languages
-- Model selection from available Groq models
-- Side-by-side English source view for translations
-- Download generated blogs as Markdown or Text
-- Adjustable temperature and token settings
-
-### Option 2: FastAPI REST API
-
-Run the FastAPI server:
-
-```bash
-python app.py
-```
-
-Or with uvicorn:
-
-```bash
-uvicorn app:app --host 0.0.0.0 --port 8000 --reload
-```
-
-The API will be available at `http://localhost:8000`
-
-## API Usage
+## Usage
 
 ### API Endpoint
 
@@ -101,31 +73,12 @@ The API will return the generated blog content in the response.
 
 ```
 week_4/
-├── app.py                    # FastAPI application
-├── blog_streamlit_app.py     # Streamlit web interface
+├── app.py              # FastAPI application
 ├── src/
-│   ├── constants/            # Language constants
-│   │   └── languages.py      # Supported languages list
-│   ├── graphs/               # LangGraph workflow
-│   │   └── graph_builder.py  # Graph construction logic
-│   ├── llms/                 # LLM integrations
-│   │   └── groq_llm.py       # Groq LLM setup
-│   ├── nodes/                # Graph nodes
-│   │   └── blog_node.py      # Blog generation nodes
-│   └── states/               # State definitions
-│       └── blogstate.py      # Blog state schema
-├── pyproject.toml            # Project dependencies
-├── requirements.txt          # Pip requirements
+│   ├── constants/      # Language constants
+│   ├── graphs/         # LangGraph workflow
+│   └── llms/           # LLM integrations
+├── pyproject.toml      # Project dependencies
 └── README.md
 ```
-
-## Supported Languages
-
-- 🇬🇧 English
-- 🇫🇷 French
-- 🇪🇸 Spanish
-- 🇩🇪 German
-- 🇮🇹 Italian
-- 🇨🇳 Chinese
-- 🇮🇳 Hindi
 

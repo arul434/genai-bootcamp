@@ -37,4 +37,5 @@ dependencies = [
 [tool.uv.workspace]
 members = [
     "week_4",
+    "week_5",
 ]

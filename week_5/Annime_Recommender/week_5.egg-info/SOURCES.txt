@@ -1,0 +1,8 @@
+README.md
+pyproject.toml
+setup.py
+week_5.egg-info/PKG-INFO
+week_5.egg-info/SOURCES.txt
+week_5.egg-info/dependency_links.txt
+week_5.egg-info/requires.txt
+week_5.egg-info/top_level.txt
