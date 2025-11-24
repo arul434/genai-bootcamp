@@ -1,0 +1,15 @@
+.venv
+__pycache__/
+.DS_Store
+.env
+.env.*
+*.egg-info/
+node_modules/
+.git
+.gitignore
+data/raw/*
+data/tmp/*
+build/
+dist/
+*.log
+
